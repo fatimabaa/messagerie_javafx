@@ -1,0 +1,5 @@
+package sn.isi.com.exam_semester1.entity;
+
+public enum Status {
+    ONLINE, OFFLINE
+}
