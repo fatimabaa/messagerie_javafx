@@ -4,13 +4,14 @@
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sn.isi.com.exam_semester1.client.ConnexionController">
    <children>
       <Pane minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="281.0" style="-fx-background-color: #7C3AED;">
          <children>
@@ -40,13 +41,13 @@
             <Font name="Calibri" size="14.0" />
          </font>
       </Label>
-      <Button fx:id="valider_btn" layoutX="507.0" layoutY="297.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="69.0" style="-fx-background-color: #7C3AED; -fx-background-radius: 30;" text="valider" textFill="#efebeb">
+       <Button fx:id="valider_btn" layoutX="507.0" layoutY="297.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="69.0" style="-fx-background-color: #7C3AED; -fx-background-radius: 30;" text="valider" textFill="#efebeb" onAction="#seConnecter">
          <font>
             <Font name="Calibri Italic" size="12.0" />
          </font>
       </Button>
       <TextField fx:id="username_txt" layoutX="323.0" layoutY="115.0" prefHeight="25.0" prefWidth="257.0" promptText="Nom D'utilisateur" />
-      <TextField fx:id="password_txt" layoutX="323.0" layoutY="200.0" prefHeight="25.0" prefWidth="257.0" promptText="Mot De Passe" />
+       <PasswordField fx:id="password_txt" layoutX="323.0" layoutY="200.0" prefHeight="25.0" prefWidth="257.0" promptText="Mot De Passe" />
       <Hyperlink fx:id="creer_compte_link" layoutX="482.0" layoutY="43.0" onAction="#goToInscription" style="-fx-text-fill: #7c3aed;" text="creer un compte" textFill="#7c3aed" />
    </children>
 </AnchorPane>

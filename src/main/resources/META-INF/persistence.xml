@@ -7,7 +7,10 @@
 
     <persistence-unit name="PERSISTENCE" transaction-type="RESOURCE_LOCAL">
 
-        <!-- JDBC Connection Configuration -->
+
+        <class>sn.isi.com.exam_semester1.entity.User</class>
+        <class>sn.isi.com.exam_semester1.entity.Message</class>
+
         <properties>
             <property name="javax.persistence.jdbc.driver"
                       value="org.postgresql.Driver"/>
@@ -19,9 +22,8 @@
                       value="postgres"/>
 
             <property name="javax.persistence.jdbc.password"
-                      value="billo@23"/>
+                      value="admin1234"/>
 
-            <!-- Hibernate Dialect -->
             <property name="hibernate.dialect"
                       value="org.hibernate.dialect.PostgreSQLDialect"/>
 

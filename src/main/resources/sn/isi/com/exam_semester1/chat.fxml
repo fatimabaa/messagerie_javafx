@@ -1,16 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="sn.isi.com.exam_semester1.client.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<AnchorPane prefHeight="500.0" prefWidth="750.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sn.isi.com.exam_semester1.client.ChatController">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <HBox AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0"
+          prefHeight="55" style="-fx-background-color: #7C3AED;" alignment="CENTER_LEFT" spacing="15">
+        <padding><Insets left="20"/></padding>
+        <ImageView fitHeight="35" fitWidth="35" preserveRatio="true">
+            <image><Image url="@../../../../images/logo.png"/></image>
+        </ImageView>
+        <Label text="Messagerie" style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="welcomeLabel" text="Bienvenue !"
+               style="-fx-text-fill: white; -fx-font-size: 13; -fx-font-style: italic;"/>
+        <Button fx:id="logoutBtn" text="Déconnexion" onAction="#seDeconnecter"
+                style="-fx-background-color: white; -fx-text-fill: #7C3AED;
+                       -fx-background-radius: 20; -fx-font-weight: bold; -fx-cursor: hand;">
+            <HBox.margin><Insets right="15"/></HBox.margin>
+        </Button>
+    </HBox>
+
+    <VBox AnchorPane.topAnchor="55" AnchorPane.leftAnchor="0"
+          AnchorPane.bottomAnchor="0" prefWidth="200"
+          style="-fx-background-color: #F3F0FF; -fx-border-color: #E0D7FF;
+                 -fx-border-width: 0 1 0 0;">
+        <Label text="Utilisateurs connectés"
+               style="-fx-font-weight: bold; -fx-text-fill: #7C3AED;
+                      -fx-font-size: 13; -fx-padding: 15 10 10 15;"/>
+
+        <Button fx:id="voirTousBtn" text="👥 Voir tous les membres"
+                onAction="#voirTousMembres"
+                visible="false"
+                style="-fx-background-color: #7C3AED; -fx-text-fill: white;
+                       -fx-background-radius: 15; -fx-font-size: 11;
+                       -fx-cursor: hand; -fx-padding: 5 10;">
+            <VBox.margin><Insets left="10" right="10" bottom="5"/></VBox.margin>
+        </Button>
+
+        <ListView fx:id="usersListView" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: transparent; -fx-border-color: transparent;"/>
+    </VBox>
+
+    <VBox AnchorPane.topAnchor="55" AnchorPane.leftAnchor="200"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="60"
+          style="-fx-background-color: white;">
+        <ListView fx:id="messagesListView" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-border-color: transparent;
+                         -fx-padding: 10;"/>
+    </VBox>
+
+    <HBox AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="200"
+          AnchorPane.rightAnchor="0" prefHeight="60" spacing="10" alignment="CENTER"
+          style="-fx-background-color: #F9F7FF; -fx-border-color: #E0D7FF;
+                 -fx-border-width: 1 0 0 0;">
+        <padding><Insets left="15" right="15"/></padding>
+        <TextField fx:id="messageField" promptText="Écrire un message..."
+                   HBox.hgrow="ALWAYS"
+                   style="-fx-background-radius: 20; -fx-border-radius: 20;
+                          -fx-border-color: #C4B5FD; -fx-padding: 8 15;
+                          -fx-font-size: 13;"/>
+        <Button fx:id="sendBtn" text="Envoyer ➤" onAction="#envoyerMessage"
+                style="-fx-background-color: #7C3AED; -fx-text-fill: white;
+                       -fx-background-radius: 20; -fx-font-weight: bold;
+                       -fx-padding: 8 20; -fx-cursor: hand;"/>
+    </HBox>
+
+</AnchorPane>

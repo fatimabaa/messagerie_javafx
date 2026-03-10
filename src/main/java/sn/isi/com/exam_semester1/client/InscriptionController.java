@@ -1,30 +1,81 @@
 package sn.isi.com.exam_semester1.client;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 public class InscriptionController {
-    @FXML
-    private TextField nom_txt;
+
+    @FXML private TextField nom_txt;
+    @FXML private TextField prenom_txt;
+    @FXML private TextField username_txt;
+    @FXML private PasswordField password_txt;
+    @FXML private PasswordField password_confirm_txt;
+    @FXML private ComboBox<String> role_cbx;
+    @FXML private Button valider_btn;
+
+    private ClientSocket clientSocket = new ClientSocket();
 
     @FXML
-    private PasswordField password_confirm_txt;
+    public void initialize() {
+
+        role_cbx.getItems().addAll("ORGANISATEUR", "MEMBRE", "BENEVOLE");
+        role_cbx.setValue("MEMBRE");
+
+        clientSocket.connecterServeur();
+    }
 
     @FXML
-    private PasswordField password_txt;
+    public void sInscrire() {
+        String username = username_txt.getText().trim();
+        String password = password_txt.getText();
+        String confirm  = password_confirm_txt.getText();
+        String role     = role_cbx.getValue();
 
-    @FXML
-    private TextField prenom_txt;
+        if (username.isEmpty() || password.isEmpty()) {
+            showAlert("Erreur", "Remplissez tous les champs !");
+            return;
+        }
 
-    @FXML
-    private ComboBox<?> role_cbx;
+        if (!password.equals(confirm)) {
+            showAlert("Erreur", "Les mots de passe ne correspondent pas !");
+            return;
+        }
 
-    @FXML
-    private TextField username_txt;
+        clientSocket.envoyer("INSCRIPTION:" + username + ":" + password + ":" + role);
 
-    @FXML
-    private Button valider_btn;
+        String reponse = clientSocket.lire();
+
+        if (reponse != null && reponse.startsWith("INSCRIPTION_OK")) {
+            showAlert("Succès", "Compte créé ! Vous pouvez vous connecter.");
+
+            goToConnexion();
+        } else {
+            String erreur = reponse != null ? reponse.split(":")[1] : "Erreur serveur";
+            showAlert("Erreur", erreur);
+        }
+    }
+
+    private void goToConnexion() {
+        try {
+            Stage stage = (Stage) valider_btn.getScene().getWindow();
+            Parent root = FXMLLoader.load(
+                    getClass().getResource("/sn/isi/com/exam_semester1/connexion.fxml")
+            );
+            stage.setScene(new Scene(root));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void showAlert(String titre, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(titre);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }
